@@ -16,6 +16,16 @@
     <meta property="og:description" content="Proyecta la rentabilidad real de tu show, tributos locales (IMM, AGADU, FONAM) y punto de equilibrio en Uruguay.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://calculoeventosuy.com/">
+
+    <!-- Google tag (gtag.js) - Google Analytics 4 -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G7SXP8R8CQ"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-G7SXP8R8CQ');
+    </script>
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -88,20 +98,10 @@
         @media print {
             body { background: white !important; color: black !important; }
             header, footer, #gatedOverlay, .no-print, button, input[type=range] { display: none !important; }
-            .glass-panel { border: none !important; shadow: none !important; backdrop-filter: none !important; }
-            #vipContentSection { display: block !important; }
+            .glass-panel { border: none !important; box-shadow: none !important; backdrop-filter: none !important; }
         }
     </style>
 </head>
-    <!-- Google tag (gtag.js) - Google Analytics 4 -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G7SXP8R8CQ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', 'G-G7SXP8R8CQ');
-    </script>
 <body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
 
     <!-- Header / Navbar -->
@@ -112,17 +112,17 @@
                     <i class="fa-solid fa-calculator text-lg"></i>
                 </div>
                 <div>
-                    <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-brand-600 to-indigo-600 bg-clip-text text-transparent"> CALCULOEVENTOSUY.COM </span>
+                    <span class="font-extrabold text-lg tracking-tight bg-gradient-to-r from-brand-600 to-indigo-600 bg-clip-text text-transparent">CALCULOEVENTOSUY.COM</span>
                     <span class="hidden sm:inline-block text-xs px-2 py-0.5 ml-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full font-medium border border-slate-200 dark:border-slate-700">Edición 2026</span>
                 </div>
             </div>
 
             <div class="flex items-center gap-3">
-                <button id="tokenBadgeBtn" onclick="openTokenModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60 hover:bg-amber-100 transition whitespace-nowrap shrink-0 max-w-[150px] sm:max-w-none truncate">
+                <button type="button" id="tokenBadgeBtn" onclick="openTokenModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-800/60 hover:bg-amber-100 transition whitespace-nowrap shrink-0 max-w-[150px] sm:max-w-none truncate">
                     <i class="fa-solid fa-lock text-amber-500 shrink-0" id="tokenBadgeIcon"></i>
                     <span id="tokenBadgeText" class="truncate">Acceso VIP (Bloqueado)</span>
                 </button>
-                <button onclick="toggleDarkMode()" class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                <button type="button" onclick="toggleDarkMode()" aria-label="Alternar modo oscuro" class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
                     <i class="fa-solid fa-moon dark:hidden"></i>
                     <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
                 </button>
@@ -146,13 +146,13 @@
                     Proyecta la rentabilidad real de tu show, calcula tributos locales, parametriza ventas en efectivo vs. tarjeta, proyecta escenarios por tandas y analiza la viabilidad del evento.
                 </p>
             </div>
-<!-- Píldora de Valor VIP -->
-        <div class="pt-2 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-            <span class="flex items-center gap-1.5 font-semibold text-amber-600 dark:text-amber-400">
-                <i class="fa-solid fa-file-pdf"></i> Genera carpeta de pre-producción en PDF para Inversores & Salas
-            </span>
+            <!-- Píldora de Valor VIP -->
+            <div class="pt-3 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                <span class="flex items-center gap-1.5 font-semibold text-amber-600 dark:text-amber-400">
+                    <i class="fa-solid fa-file-pdf"></i> Genera carpeta de pre-producción en PDF para Inversores & Salas
+                </span>
+            </div>
         </div>
-  </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
@@ -164,20 +164,20 @@
                         <h2 class="font-bold text-lg flex items-center gap-2 text-slate-900 dark:text-white">
                             <i class="fa-solid fa-sliders text-brand-500"></i> Parámetros
                         </h2>
-                        <button onclick="resetInputs()" class="text-xs text-slate-500 hover:text-brand-600 font-medium no-print">
+                        <button type="button" onclick="resetInputs()" class="text-xs text-slate-500 hover:text-brand-600 font-medium no-print">
                             <i class="fa-solid fa-rotate-left"></i> Restablecer
                         </button>
                     </div>
 
                     <!-- Botones de Pestañas -->
                     <div class="grid grid-cols-3 gap-2 no-print">
-                        <button id="tabBtnMain" onclick="switchInputTab('main')" class="py-2 px-2 text-xs font-bold rounded-xl bg-brand-600 text-white shadow-md shadow-brand-500/20 transition">
+                        <button type="button" id="tabBtnMain" onclick="switchInputTab('main')" class="py-2 px-2 text-xs font-bold rounded-xl bg-brand-600 text-white shadow-md shadow-brand-500/20 transition">
                             <i class="fa-solid fa-ticket mr-1"></i> Aforo
                         </button>
-                        <button id="tabBtnCosts" onclick="switchInputTab('costs')" class="py-2 px-2 text-xs font-semibold rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 transition">
+                        <button type="button" id="tabBtnCosts" onclick="switchInputTab('costs')" class="py-2 px-2 text-xs font-semibold rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 transition">
                             <i class="fa-solid fa-coins mr-1"></i> Costos
                         </button>
-                        <button id="tabBtnTaxes" onclick="switchInputTab('taxes')" class="py-2 px-2 text-xs font-semibold rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 transition">
+                        <button type="button" id="tabBtnTaxes" onclick="switchInputTab('taxes')" class="py-2 px-2 text-xs font-semibold rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 transition">
                             <i class="fa-solid fa-landmark mr-1"></i> Tributación
                         </button>
                     </div>
@@ -216,14 +216,14 @@
                             </div>
                             <input type="range" id="inputMixEfectivo" min="0" max="100" step="5" value="30" oninput="calculateResults()" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer slider-thumb">
                             <p class="text-[10px] text-slate-500">
-                                ℹ Las ventas en <strong>Efectivo</strong> solo pagan SCH de ticketera (0% arancel bancario de tarjeta).
+                                ℹ Las ventas en <strong>Efectivo</strong> no pagan arancel bancario de tarjeta (solo SCH de ticketera si corresponde).
                             </p>
                         </div>
 
-                        <!-- Subsidio por Sponsors -->
+                        <!-- Subsidio por Sponsors & SCH Ticketera -->
                         <div class="p-3.5 bg-indigo-50/70 dark:bg-indigo-950/40 rounded-xl border border-indigo-200 dark:border-indigo-900/60 space-y-3">
                             <div class="flex items-center justify-between">
-                                <label class="text-xs font-bold text-indigo-950 dark:text-indigo-200 flex items-center gap-1.5">
+                                <label for="inputSponsorLogos" class="text-xs font-bold text-indigo-950 dark:text-indigo-200 flex items-center gap-1.5">
                                     <i class="fa-solid fa-rectangle-ad text-indigo-600"></i> Sponsors en Ticket (Subsidio SCH)
                                 </label>
                                 <span id="valSponsorSubsidioText" class="text-xs font-extrabold text-emerald-600">-$20 UYU / ent</span>
@@ -231,7 +231,7 @@
                             
                             <div class="grid grid-cols-2 gap-2">
                                 <div>
-                                    <label class="block text-[10px] font-semibold text-slate-600 dark:text-slate-400">Logos Sponsors (0 a 3)</label>
+                                    <label for="inputSponsorLogos" class="block text-[10px] font-semibold text-slate-600 dark:text-slate-400">Logos Sponsors (0 a 3)</label>
                                     <select id="inputSponsorLogos" onchange="calculateResults()" class="w-full p-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 font-bold">
                                         <option value="0">0 Sponsors (0% Subsidio)</option>
                                         <option value="1">1 Sponsor (Baja $10/ent)</option>
@@ -240,9 +240,13 @@
                                     </select>
                                 </div>
                                 <div>
-                                    <label class="block text-[10px] font-semibold text-slate-600 dark:text-slate-400">SCH Ticketera Base ($U)</label>
-                                    <input type="number" id="inputSCHBase" value="80" onchange="calculateResults()" class="w-full p-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 font-bold text-center">
+                                    <label for="inputSCHBase" class="block text-[10px] font-semibold text-slate-600 dark:text-slate-400">SCH Ticketera Base ($U)</label>
+                                    <input type="number" id="inputSCHBase" min="0" value="80" oninput="calculateResults()" class="w-full p-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 font-bold text-center">
                                 </div>
+                            </div>
+                            <div class="flex justify-between items-center text-[10px] text-indigo-900 dark:text-indigo-300 pt-1 border-t border-indigo-200/60 dark:border-indigo-800/60">
+                                <span>Costo neto SCH asumido por producción:</span>
+                                <span id="valSCHNetoText" class="font-bold">$60 UYU / ent</span>
                             </div>
                         </div>
                     </div>
@@ -250,24 +254,24 @@
                     <!-- TAB 2: COSTOS FIJOS DESGLOSADOS -->
                     <div id="tabContentCosts" class="space-y-3 hidden">
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600">Alquiler de Sala / Venue ($U)</label>
-                            <input type="number" id="costoVenue" value="120000" onchange="calculateResults()" class="w-full p-2 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
+                            <label for="costoVenue" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400">Alquiler de Sala / Venue ($U)</label>
+                            <input type="number" id="costoVenue" min="0" value="120000" oninput="calculateResults()" class="w-full p-2 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600">Cachet Artista / Elenco ($U)</label>
-                            <input type="number" id="costoArtista" value="200000" onchange="calculateResults()" class="w-full p-2 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
+                            <label for="costoArtista" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400">Cachet Artista / Elenco ($U)</label>
+                            <input type="number" id="costoArtista" min="0" value="200000" oninput="calculateResults()" class="w-full p-2 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600">Producción Técnica (Sonido, Luces) ($U)</label>
-                            <input type="number" id="costoTecnica" value="80000" onchange="calculateResults()" class="w-full p-2 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
+                            <label for="costoTecnica" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400">Producción Técnica (Sonido, Luces) ($U)</label>
+                            <input type="number" id="costoTecnica" min="0" value="80000" oninput="calculateResults()" class="w-full p-2 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600">Publicidad & Marketing ($U)</label>
-                            <input type="number" id="costoMarketing" value="30000" onchange="calculateResults()" class="w-full p-2 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
+                            <label for="costoMarketing" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400">Publicidad & Marketing ($U)</label>
+                            <input type="number" id="costoMarketing" min="0" value="30000" oninput="calculateResults()" class="w-full p-2 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-semibold text-slate-600">Logística & Imprevistos ($U)</label>
-                            <input type="number" id="costoLogistica" value="20000" onchange="calculateResults()" class="w-full p-2 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
+                            <label for="costoLogistica" class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400">Logística & Imprevistos ($U)</label>
+                            <input type="number" id="costoLogistica" min="0" value="20000" oninput="calculateResults()" class="w-full p-2 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-medium">
                         </div>
                     </div>
 
@@ -283,8 +287,8 @@
 
                         <div id="containerIMMDropdown">
                             <div class="flex items-center justify-between mb-1">
-                                <label class="block text-xs font-semibold">Categoría Espectáculo IMM <span class="text-[10px] text-slate-400 font-normal">(Si aplica)</span></label>
-                                <a href="https://tramites.montevideo.gub.uy/sites/tramites.montevideo.gub.uy/files/tramites/documentos/Formulario%20EP%202025.pdf" target="_blank" class="text-[10px] text-brand-600 font-bold hover:underline no-print">
+                                <label for="inputCategoriaIMM" class="block text-xs font-semibold">Categoría Espectáculo IMM <span class="text-[10px] text-slate-400 font-normal">(Si aplica)</span></label>
+                                <a href="https://tramites.montevideo.gub.uy/sites/tramites.montevideo.gub.uy/files/tramites/documentos/Formulario%20EP%202025.pdf" target="_blank" rel="noopener noreferrer" class="text-[10px] text-brand-600 font-bold hover:underline no-print">
                                     <i class="fa-solid fa-file-pdf"></i> Form. EP 2025
                                 </a>
                             </div>
@@ -298,7 +302,7 @@
                             </select>
                         </div>
 
-                        <div>
+                        <div id="containerCortesias">
                             <div class="flex justify-between text-xs font-semibold mb-1">
                                 <label for="inputCortesias">Invitaciones / Cortesías <span class="text-[10px] text-slate-400 font-normal">(Si aplica)</span></label>
                                 <span id="valCortesias" class="text-brand-600 font-bold">150 ent.</span>
@@ -313,21 +317,21 @@
 
                         <div class="p-3 bg-slate-100 dark:bg-slate-800 rounded-xl space-y-2 border border-slate-200 dark:border-slate-700">
                             <div class="flex justify-between items-center">
-                                <label class="text-xs font-bold text-slate-800 dark:text-slate-200">Arancel Directo Tarjetas Visa / Master (%)</label>
+                                <label for="inputFeeTarjetaOptimized" class="text-xs font-bold text-slate-800 dark:text-slate-200">Arancel Directo Tarjetas Visa / Master (%)</label>
                                 <div class="w-20">
-                                    <input type="number" id="inputFeeTarjetaOptimized" value="3.5" step="0.5" onchange="calculateResults()" class="w-full p-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 font-bold text-center border border-emerald-300 text-emerald-600 focus:ring-2 focus:ring-emerald-500">
+                                    <input type="number" id="inputFeeTarjetaOptimized" min="0" max="100" value="3.5" step="0.5" oninput="calculateResults()" class="w-full p-1.5 text-xs rounded-lg bg-white dark:bg-slate-900 font-bold text-center border border-emerald-300 text-emerald-600 focus:ring-2 focus:ring-emerald-500">
                                 </div>
                             </div>
                         </div>
 
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label class="block text-[10px] font-medium text-slate-600">AGADU % <span class="text-[9px] text-slate-400">(Si aplica)</span></label>
-                                <input type="number" id="inputFeeAGADU" value="10.0" step="0.5" onchange="calculateResults()" class="w-full p-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center font-bold">
+                                <label for="inputFeeAGADU" class="block text-[10px] font-medium text-slate-600 dark:text-slate-400">AGADU % <span class="text-[9px] text-slate-400">(Si aplica)</span></label>
+                                <input type="number" id="inputFeeAGADU" min="0" max="100" value="10.0" step="0.5" oninput="calculateResults()" class="w-full p-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center font-bold">
                             </div>
                             <div>
-                                <label class="block text-[10px] font-medium text-slate-600">FONAM/COFONTE % <span class="text-[9px] text-slate-400">(Si aplica)</span></label>
-                                <input type="number" id="inputFeeFONAM" value="3.0" step="0.5" onchange="calculateResults()" class="w-full p-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center font-bold">
+                                <label for="inputFeeFONAM" class="block text-[10px] font-medium text-slate-600 dark:text-slate-400">FONAM/COFONTE % <span class="text-[9px] text-slate-400">(Si aplica)</span></label>
+                                <input type="number" id="inputFeeFONAM" min="0" max="100" value="3.0" step="0.5" oninput="calculateResults()" class="w-full p-1.5 text-xs rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center font-bold">
                             </div>
                         </div>
                     </div>
@@ -339,9 +343,9 @@
                     <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-2">
                         <div class="flex items-center gap-2">
                             <input type="checkbox" id="chkActivarTandas" onchange="toggleTandas()" class="w-4 h-4 text-indigo-600 rounded cursor-pointer">
-                            <h3 class="font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-slate-200">
+                            <label for="chkActivarTandas" class="font-bold text-xs uppercase tracking-wider text-slate-800 dark:text-slate-200 cursor-pointer">
                                 Simulador por Tandas (Yield)
-                            </h3>
+                            </label>
                         </div>
                         <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-100 text-indigo-700">HASTA 3 TANDAS</span>
                     </div>
@@ -350,20 +354,20 @@
                         <div class="p-2.5 bg-slate-100 dark:bg-slate-800/80 rounded-xl space-y-2">
                             <div class="flex justify-between font-bold text-slate-800 dark:text-slate-200 text-[11px]">
                                 <span>Tanda 1: Early Bird</span>
-                                <span class="text-brand-600 font-bold" id="lblT1Resumen">400 ent. (75% venta)</span>
+                                <span class="text-brand-600 font-bold" id="lblT1Resumen">360 ent. de 400</span>
                             </div>
                             <div class="grid grid-cols-3 gap-2">
                                 <div>
-                                    <label class="block text-[9px] text-slate-500">Precio ($U)</label>
-                                    <input type="number" id="precioTanda1" value="650" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300">
+                                    <label for="precioTanda1" class="block text-[9px] text-slate-500">Precio ($U)</label>
+                                    <input type="number" id="precioTanda1" min="0" value="650" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
                                 </div>
                                 <div>
-                                    <label class="block text-[9px] text-slate-500">% Aforo</label>
-                                    <input type="number" id="aforoPctTanda1" value="20" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300">
+                                    <label for="aforoPctTanda1" class="block text-[9px] text-slate-500">% Aforo</label>
+                                    <input type="number" id="aforoPctTanda1" min="0" max="100" value="20" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
                                 </div>
                                 <div>
-                                    <label class="block text-[9px] text-slate-500">% Venta Est.</label>
-                                    <input type="number" id="ventaEstTanda1" value="90" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300">
+                                    <label for="ventaEstTanda1" class="block text-[9px] text-slate-500">% Venta Est.</label>
+                                    <input type="number" id="ventaEstTanda1" min="0" max="100" value="90" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
                                 </div>
                             </div>
                         </div>
@@ -371,20 +375,20 @@
                         <div class="p-2.5 bg-slate-100 dark:bg-slate-800/80 rounded-xl space-y-2">
                             <div class="flex justify-between font-bold text-slate-800 dark:text-slate-200 text-[11px]">
                                 <span>Tanda 2: Preventa</span>
-                                <span class="text-brand-600 font-bold" id="lblT2Resumen">600 ent. (80% venta)</span>
+                                <span class="text-brand-600 font-bold" id="lblT2Resumen">450 ent. de 600</span>
                             </div>
                             <div class="grid grid-cols-3 gap-2">
                                 <div>
-                                    <label class="block text-[9px] text-slate-500">Precio ($U)</label>
-                                    <input type="number" id="precioTanda2" value="850" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300">
+                                    <label for="precioTanda2" class="block text-[9px] text-slate-500">Precio ($U)</label>
+                                    <input type="number" id="precioTanda2" min="0" value="850" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
                                 </div>
                                 <div>
-                                    <label class="block text-[9px] text-slate-500">% Aforo</label>
-                                    <input type="number" id="aforoPctTanda2" value="30" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300">
+                                    <label for="aforoPctTanda2" class="block text-[9px] text-slate-500">% Aforo</label>
+                                    <input type="number" id="aforoPctTanda2" min="0" max="100" value="30" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
                                 </div>
                                 <div>
-                                    <label class="block text-[9px] text-slate-500">% Venta Est.</label>
-                                    <input type="number" id="ventaEstTanda2" value="75" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300">
+                                    <label for="ventaEstTanda2" class="block text-[9px] text-slate-500">% Venta Est.</label>
+                                    <input type="number" id="ventaEstTanda2" min="0" max="100" value="75" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
                                 </div>
                             </div>
                         </div>
@@ -392,22 +396,26 @@
                         <div class="p-2.5 bg-slate-100 dark:bg-slate-800/80 rounded-xl space-y-2">
                             <div class="flex justify-between font-bold text-slate-800 dark:text-slate-200 text-[11px]">
                                 <span>Tanda 3: General / Puerta</span>
-                                <span class="text-brand-600 font-bold" id="lblT3Resumen">1.000 ent. (60% venta)</span>
+                                <span class="text-brand-600 font-bold" id="lblT3Resumen">600 ent. de 1.000</span>
                             </div>
                             <div class="grid grid-cols-3 gap-2">
                                 <div>
-                                    <label class="block text-[9px] text-slate-500">Precio ($U)</label>
-                                    <input type="number" id="precioTanda3" value="1050" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300">
+                                    <label for="precioTanda3" class="block text-[9px] text-slate-500">Precio ($U)</label>
+                                    <input type="number" id="precioTanda3" min="0" value="1050" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
                                 </div>
                                 <div>
-                                    <label class="block text-[9px] text-slate-500">% Aforo</label>
-                                    <input type="number" id="aforoPctTanda3" value="50" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300">
+                                    <label for="aforoPctTanda3" class="block text-[9px] text-slate-500">% Aforo</label>
+                                    <input type="number" id="aforoPctTanda3" min="0" max="100" value="50" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
                                 </div>
                                 <div>
-                                    <label class="block text-[9px] text-slate-500">% Venta Est.</label>
-                                    <input type="number" id="ventaEstTanda3" value="60" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300">
+                                    <label for="ventaEstTanda3" class="block text-[9px] text-slate-500">% Venta Est.</label>
+                                    <input type="number" id="ventaEstTanda3" min="0" max="100" value="60" oninput="calculateResults()" class="w-full p-1 text-xs font-bold rounded bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
                                 </div>
                             </div>
+                        </div>
+
+                        <div id="tandasAforoWarning" class="hidden p-2 bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 rounded-lg text-[10px] text-rose-700 dark:text-rose-300 font-semibold">
+                            ⚠️ La suma de % de aforo de las tandas supera el 100%.
                         </div>
 
                         <div class="p-2 bg-indigo-50 dark:bg-indigo-950/40 rounded-lg text-[10px] text-indigo-900 dark:text-indigo-200 flex justify-between font-bold">
@@ -425,7 +433,7 @@
                 <!-- Semáforo de Estado -->
                 <div id="trafficLightCard" class="p-6 rounded-2xl shadow-sm border transition-all duration-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800">
                     <div class="flex items-center gap-4">
-                        <div id="trafficLightBadge" class="w-12 h-12 rounded-full flex items-center justify-center text-xl text-white font-bold bg-emerald-600 shadow-lg shadow-emerald-500/40">
+                        <div id="trafficLightBadge" class="w-12 h-12 rounded-full flex items-center justify-center text-xl text-white font-bold bg-emerald-600 shadow-lg shadow-emerald-500/40 shrink-0">
                             <i class="fa-solid fa-check"></i>
                         </div>
                         <div>
@@ -434,10 +442,10 @@
                             <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5" id="statusDesc">Márgenes sólidos con un punto de equilibrio accesible antes del show.</p>
                         </div>
                     </div>
-                    <div class="text-right w-full sm:w-auto">
+                    <div class="text-right w-full sm:w-auto shrink-0">
                         <span class="text-xs text-slate-500 block">Punto de Equilibrio (Breakeven)</span>
                         <span class="text-2xl font-black text-brand-600 dark:text-brand-400" id="lblBreakevenTickets">642 ent.</span>
-                        <span class="text-[11px] text-slate-500 block" id="lblBreakevenPercent">(42.8% del aforo)</span>
+                        <span class="text-[11px] text-slate-500 block" id="lblBreakevenPercent">(32.1% del aforo total)</span>
                     </div>
                 </div>
 
@@ -448,7 +456,7 @@
                         <span class="text-base sm:text-lg font-bold text-slate-900 dark:text-white" id="kpiBruto">$ 1.275.000</span>
                     </div>
                     <div class="glass-panel p-4 rounded-xl shadow-sm space-y-1">
-                        <span class="text-[11px] font-semibold text-slate-500 block">Deducciones Totales</span>
+                        <span class="text-[11px] font-semibold text-slate-500 block">Deducciones & SCH Neto</span>
                         <span class="text-base sm:text-lg font-bold text-rose-600 dark:text-rose-400" id="kpiDeducciones">$ 428.100</span>
                     </div>
                     
@@ -497,7 +505,7 @@
                             <p class="text-xs text-slate-300 max-w-md">
                                 Ingrese su Clave VIP de Asesoría para personalizar el Cronograma Gantt de Pre-producción y exportar la carpeta completa del proyecto en PDF.
                             </p>
-                            <button onclick="openTokenModal()" class="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition">
+                            <button type="button" onclick="openTokenModal()" class="px-5 py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition">
                                 <i class="fa-solid fa-key mr-1.5"></i> Ingresar / Solicitar Clave VIP
                             </button>
                         </div>
@@ -516,7 +524,7 @@
                                 </h3>
                                 <p class="text-[11px] text-slate-500 mt-0.5">Personalice hitos y tiempos previos al show para exportar su hoja de ruta.</p>
                             </div>
-                            <button onclick="exportToPDF()" class="text-xs px-3 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl shadow transition flex items-center gap-1.5 no-print">
+                            <button type="button" onclick="exportToPDF()" class="text-xs px-3 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold rounded-xl shadow transition flex items-center gap-1.5 no-print">
                                 <i class="fa-solid fa-file-pdf"></i> Imprimir / Guardar PDF
                             </button>
                         </div>
@@ -528,11 +536,12 @@
                             <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 block">Agregar Hito Personalizado</span>
                             <div class="grid grid-cols-12 gap-2">
                                 <input type="text" id="newHitoDesc" placeholder="Ej: Pauta en radios locales / Confirmar Catering" class="col-span-7 p-2 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
-                                <input type="number" id="newHitoDias" placeholder="Días (-X)" value="30" class="col-span-3 p-2 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-center font-bold">
-                                <button onclick="addNewHito()" class="col-span-2 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-lg transition flex items-center justify-center gap-1">
+                                <input type="number" id="newHitoDias" min="0" placeholder="Días (-X)" value="30" class="col-span-3 p-2 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-center font-bold">
+                                <button type="button" onclick="addNewHito()" class="col-span-2 py-2 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-lg transition flex items-center justify-center gap-1">
                                     <i class="fa-solid fa-plus"></i> Añadir
                                 </button>
                             </div>
+                            <p id="ganttErrorMsg" class="hidden text-[11px] text-rose-600 font-semibold"></p>
                         </div>
                     </div>
 
@@ -559,10 +568,10 @@
                         </div>
                         <h3 class="font-bold text-base text-slate-900 dark:text-white">Estrategia Comercial & Pricing</h3>
                         <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Asesoramiento integral en ticketing, Coordinacion general para la venta, Acompañamiento ejecutivo para potenciar convenios institucionales.
+                            Asesoramiento integral en ticketing, coordinación general para la venta y acompañamiento ejecutivo para potenciar convenios institucionales.
                         </p>
                     </div>
-                    <button onclick="openLeadModal('Estrategia Comercial & Pricing')" class="w-full py-2.5 px-3 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-2">
+                    <button type="button" onclick="openLeadModal('Estrategia Comercial & Pricing')" class="w-full py-2.5 px-3 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-sm"></i> Contactar por Avanzar
                     </button>
                 </div>
@@ -575,10 +584,10 @@
                         </div>
                         <h3 class="font-bold text-base text-slate-900 dark:text-white">Canales Físicos para Venta y Difusión</h3>
                         <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Integración estratégica con redes de presencia nacional para venta en locales físicos y comunicación en indoor.
+                            Integración estratégica con redes de presencia nacional para venta en locales físicos y comunicación indoor.
                         </p>
                     </div>
-                    <button onclick="openLeadModal('Coordinaciòn para venta Presencial y Web')" class="w-full py-2.5 px-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-2">
+                    <button type="button" onclick="openLeadModal('Coordinación para venta Presencial y Web')" class="w-full py-2.5 px-3 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-sm"></i> Contactar por Avanzar
                     </button>
                 </div>
@@ -591,10 +600,10 @@
                         </div>
                         <h3 class="font-bold text-base text-slate-900 dark:text-white">Staff Eventual Operativo</h3>
                         <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Provisión y selección de controladores de acceso, acomodadores, coordinadores de sala y contratos a generar con personal eventual del evento.
+                            Provisión y selección de controladores de acceso, acomodadores, coordinadores de sala y contratos con personal eventual del evento.
                         </p>
                     </div>
-                    <button onclick="openLeadModal('Staff Eventual Operativo')" class="w-full py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-2">
+                    <button type="button" onclick="openLeadModal('Staff Eventual Operativo')" class="w-full py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow transition flex items-center justify-center gap-2">
                         <i class="fa-brands fa-whatsapp text-sm"></i> Contactar por Avanzar
                     </button>
                 </div>
@@ -618,19 +627,19 @@
         <footer class="pt-6 border-t border-slate-200 dark:border-slate-800 text-center space-y-3 no-print">
             <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Partner Estratégico</span>
             <div class="flex items-center justify-center">
-                <a href="https://avanzargestionhumana.com" target="_blank" class="text-xs font-extrabold text-slate-700 dark:text-slate-300 hover:text-brand-600 transition flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                <a href="https://avanzargestionhumana.com" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-slate-700 dark:text-slate-300 hover:text-brand-600 transition flex items-center gap-2 px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
                     <i class="fa-solid fa-user-check text-emerald-500"></i> AVANZAR RH GESTIÓN HUMANA
                 </a>
             </div>
-            <p class="text-[10px] text-slate-400">© 2026 EventPricing Montevideo. Herramienta de simulaciones financieras para la industria del espectáculo.</p>
+            <p class="text-[10px] text-slate-400">© 2026 CALCULOEVENTOSUY.COM — Herramienta de simulaciones financieras para la industria del espectáculo en Uruguay.</p>
         </footer>
 
     </main>
 
     <!-- MODAL POPUP PARA CONSULTAS DE PÍLDORAS -->
-    <div id="leadModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4 no-print">
+    <div id="leadModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4 no-print">
         <div class="glass-panel max-w-md w-full p-6 rounded-2xl shadow-2xl space-y-4 relative border border-slate-700">
-            <button onclick="closeLeadModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+            <button type="button" onclick="closeLeadModal()" aria-label="Cerrar modal" class="absolute top-4 right-4 text-slate-400 hover:text-white">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
 
@@ -646,19 +655,22 @@
 
             <div class="space-y-3 text-left">
                 <div>
-                    <label class="block text-[10px] font-bold uppercase text-slate-500">Nombre o Empresa</label>
+                    <label for="modal_nombre" class="block text-[10px] font-bold uppercase text-slate-500">Nombre o Empresa</label>
                     <input type="text" id="modal_nombre" placeholder="Ej: Pyme / Productora" class="w-full p-2.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-brand-500">
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold uppercase text-slate-500">Correo Electrónico</label>
+                    <label for="modal_email" class="block text-[10px] font-bold uppercase text-slate-500">Correo Electrónico</label>
                     <input type="email" id="modal_email" placeholder="contacto@empresa.com" class="w-full p-2.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-brand-500">
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold uppercase text-slate-500">Nombre & Fecha del Evento</label>
+                    <label for="modal_evento" class="block text-[10px] font-bold uppercase text-slate-500">Nombre & Fecha del Evento</label>
                     <input type="text" id="modal_evento" placeholder="Ej: Festival 2026 - Noviembre" class="w-full p-2.5 text-xs rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-brand-500">
                 </div>
+                <p id="leadErrorMsg" class="hidden text-xs text-rose-500 font-semibold text-center">
+                    Por favor ingrese su Nombre o Empresa para continuar.
+                </p>
 
-                <button onclick="submitLeadToWhatsApp()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+                <button type="button" onclick="submitLeadToWhatsApp()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2">
                     <i class="fa-brands fa-whatsapp text-sm"></i> ENVIAR CONSULTA POR WHATSAPP
                 </button>
             </div>
@@ -666,9 +678,9 @@
     </div>
 
     <!-- MODAL POPUP PARA CTA DE ALIANZAS EN EL CARRUSEL -->
-    <div id="allianceModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4 no-print">
+    <div id="allianceModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4 no-print">
         <div class="glass-panel max-w-md w-full p-6 rounded-2xl shadow-2xl space-y-4 relative border border-slate-700">
-            <button onclick="closeAllianceModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+            <button type="button" onclick="closeAllianceModal()" aria-label="Cerrar modal" class="absolute top-4 right-4 text-slate-400 hover:text-white">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
 
@@ -684,25 +696,28 @@
 
             <div class="space-y-3 bg-slate-100 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200 dark:border-slate-700 text-left">
                 <div>
-                    <label class="block text-[10px] font-bold uppercase text-slate-500">Nombre de la Empresa o Marca</label>
+                    <label for="alliance_nombre" class="block text-[10px] font-bold uppercase text-slate-500">Nombre de la Empresa o Marca</label>
                     <input type="text" id="alliance_nombre" placeholder="Ej: Mi Marca S.A." class="w-full p-2 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
                 </div>
                 <div>
-                    <label class="block text-[10px] font-bold uppercase text-slate-500">Rubro / Servicio</label>
+                    <label for="alliance_rubro" class="block text-[10px] font-bold uppercase text-slate-500">Rubro / Servicio</label>
                     <input type="text" id="alliance_rubro" placeholder="Ej: Audio & Iluminación / Sponsors" class="w-full p-2 text-xs rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700">
                 </div>
+                <p id="allianceErrorMsg" class="hidden text-xs text-rose-500 font-semibold text-center">
+                    Por favor ingrese el Nombre de su Empresa o Marca.
+                </p>
             </div>
 
-            <button onclick="submitAllianceToWhatsApp()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+            <button type="button" onclick="submitAllianceToWhatsApp()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition flex items-center justify-center gap-2">
                 <i class="fa-brands fa-whatsapp text-sm"></i> CONSULTAR PROPUESTA CON AVANZAR
             </button>
         </div>
     </div>
 
     <!-- Modal Token VIP -->
-    <div id="tokenModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden flex items-center justify-center p-4 no-print">
+    <div id="tokenModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4 no-print">
         <div class="glass-panel max-w-md w-full p-6 rounded-2xl shadow-2xl space-y-5 relative border border-slate-700">
-            <button onclick="closeTokenModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white">
+            <button type="button" onclick="closeTokenModal()" aria-label="Cerrar modal" class="absolute top-4 right-4 text-slate-400 hover:text-white">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
 
@@ -718,10 +733,10 @@
 
             <div class="space-y-3">
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Clave VIP de Acceso</label>
-                    <input type="text" id="inputVIPToken" placeholder="Ingrese su clave" class="w-full p-2.5 text-center text-sm font-mono tracking-widest uppercase rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-amber-500">
+                    <label for="inputVIPToken" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Clave VIP de Acceso</label>
+                    <input type="text" id="inputVIPToken" placeholder="Ingrese su clave" onkeydown="if(event.key==='Enter') verifyToken()" class="w-full p-2.5 text-center text-sm font-mono tracking-widest uppercase rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 focus:ring-2 focus:ring-amber-500">
                 </div>
-                <button onclick="verifyToken()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition">
+                <button type="button" onclick="verifyToken()" class="w-full py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs rounded-xl shadow-lg transition">
                     Verificar y Desbloquear
                 </button>
                 <div id="tokenErrorMsg" class="text-xs text-rose-500 font-semibold text-center hidden">
@@ -743,7 +758,7 @@
                 <p class="text-[11px] text-slate-600 dark:text-slate-300">
                     Realice la transferencia previa y envíe el comprobante para recibir la clave de acceso del mes.
                 </p>
-                <a href="https://wa.me/59899343810?text=Hola!%20Quisiera%20solicitar%20la%20clave%20VIP%20del%20Simulador%20de%20Eventos." target="_blank" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg transition flex items-center justify-center gap-2 block text-center">
+                <a href="https://wa.me/59899343810?text=Hola!%20Quisiera%20solicitar%20la%20clave%20VIP%20del%20Simulador%20de%20Eventos." target="_blank" rel="noopener noreferrer" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-lg transition flex items-center justify-center gap-2 text-center">
                     Contactar por Avanzar
                 </a>
             </div>
@@ -757,11 +772,6 @@
         let currentSelectedRubro = "";
         const VALOR_UI = 6.15;
 
-        // ==========================================
-        // CONFIGURACIÓN SIMPLE DEL CARRUSEL DE LOGOS
-        // ==========================================
-        // Solo Avanzar lleva 'esAvanzar: true' (dirige a su web).
-        // El resto lleva 'esAvanzar: false' (abre el modal de CTA para alianzas).
         const LISTA_SPONSORS = [
             { nombre: "AVANZAR RH GESTIÓN HUMANA", esAvanzar: true, url: "https://avanzargestionhumana.com" },
             { nombre: "Montevideo Events", esAvanzar: false },
@@ -778,6 +788,7 @@
 
         function toggleDarkMode() {
             document.documentElement.classList.toggle('dark');
+            calculateResults();
         }
 
         function switchInputTab(tab) {
@@ -838,12 +849,21 @@
             document.getElementById('inputFeeTarjetaOptimized').value = 3.5;
             document.getElementById('inputFeeAGADU').value = 10.0;
             document.getElementById('inputFeeFONAM').value = 3.0;
+            document.getElementById('precioTanda1').value = 650;
+            document.getElementById('aforoPctTanda1').value = 20;
+            document.getElementById('ventaEstTanda1').value = 90;
+            document.getElementById('precioTanda2').value = 850;
+            document.getElementById('aforoPctTanda2').value = 30;
+            document.getElementById('ventaEstTanda2').value = 75;
+            document.getElementById('precioTanda3').value = 1050;
+            document.getElementById('aforoPctTanda3').value = 50;
+            document.getElementById('ventaEstTanda3').value = 60;
             toggleTandas();
         }
 
         function calculateResults() {
-            const aforo = parseInt(document.getElementById('inputAforo').value);
-            const mixEfectivoPct = parseInt(document.getElementById('inputMixEfectivo').value);
+            const aforo = Math.max(1, parseInt(document.getElementById('inputAforo').value) || 100);
+            const mixEfectivoPct = parseInt(document.getElementById('inputMixEfectivo').value) || 0;
             const mixTarjetaPct = 100 - mixEfectivoPct;
             document.getElementById('valMixText').textContent = `${mixEfectivoPct}% Efectivo / ${mixTarjetaPct}% Tarjeta`;
 
@@ -853,37 +873,47 @@
             let precioPromedioEfectivo = 0;
 
             if (usaTandas) {
-                const p1 = parseFloat(document.getElementById('precioTanda1').value) || 0;
-                const a1Pct = parseFloat(document.getElementById('aforoPctTanda1').value) || 0;
-                const v1Pct = parseFloat(document.getElementById('ventaEstTanda1').value) || 0;
+                const p1 = Math.max(0, parseFloat(document.getElementById('precioTanda1').value) || 0);
+                const a1Pct = Math.max(0, parseFloat(document.getElementById('aforoPctTanda1').value) || 0);
+                const v1Pct = Math.max(0, parseFloat(document.getElementById('ventaEstTanda1').value) || 0);
                 const entAforo1 = Math.round(aforo * (a1Pct / 100));
                 const entVend1 = Math.round(entAforo1 * (v1Pct / 100));
                 document.getElementById('lblT1Resumen').textContent = `${entVend1.toLocaleString()} ent. de ${entAforo1.toLocaleString()}`;
 
-                const p2 = parseFloat(document.getElementById('precioTanda2').value) || 0;
-                const a2Pct = parseFloat(document.getElementById('aforoPctTanda2').value) || 0;
-                const v2Pct = parseFloat(document.getElementById('ventaEstTanda2').value) || 0;
+                const p2 = Math.max(0, parseFloat(document.getElementById('precioTanda2').value) || 0);
+                const a2Pct = Math.max(0, parseFloat(document.getElementById('aforoPctTanda2').value) || 0);
+                const v2Pct = Math.max(0, parseFloat(document.getElementById('ventaEstTanda2').value) || 0);
                 const entAforo2 = Math.round(aforo * (a2Pct / 100));
                 const entVend2 = Math.round(entAforo2 * (v2Pct / 100));
                 document.getElementById('lblT2Resumen').textContent = `${entVend2.toLocaleString()} ent. de ${entAforo2.toLocaleString()}`;
 
-                const p3 = parseFloat(document.getElementById('precioTanda3').value) || 0;
-                const a3Pct = parseFloat(document.getElementById('aforoPctTanda3').value) || 0;
-                const v3Pct = parseFloat(document.getElementById('ventaEstTanda3').value) || 0;
+                const p3 = Math.max(0, parseFloat(document.getElementById('precioTanda3').value) || 0);
+                const a3Pct = Math.max(0, parseFloat(document.getElementById('aforoPctTanda3').value) || 0);
+                const v3Pct = Math.max(0, parseFloat(document.getElementById('ventaEstTanda3').value) || 0);
                 const entAforo3 = Math.round(aforo * (a3Pct / 100));
                 const entVend3 = Math.round(entAforo3 * (v3Pct / 100));
                 document.getElementById('lblT3Resumen').textContent = `${entVend3.toLocaleString()} ent. de ${entAforo3.toLocaleString()}`;
+
+                const sumaAforoPct = a1Pct + a2Pct + a3Pct;
+                const warnEl = document.getElementById('tandasAforoWarning');
+                if (sumaAforoPct > 100) {
+                    warnEl.textContent = `⚠️ La suma de % de aforo de las tandas es ${sumaAforoPct}% (supera el 100%).`;
+                    warnEl.classList.remove('hidden');
+                } else {
+                    warnEl.classList.add('hidden');
+                }
 
                 entradasVendidas = entVend1 + entVend2 + entVend3;
                 recaudacionBruta = (entVend1 * p1) + (entVend2 * p2) + (entVend3 * p3);
                 precioPromedioEfectivo = entradasVendidas > 0 ? (recaudacionBruta / entradasVendidas) : 0;
 
                 document.getElementById('lblTarifaPonderada').textContent = `$ ${Math.round(precioPromedioEfectivo).toLocaleString()} UYU`;
-                document.getElementById('valVentaPorcentaje').textContent = `${((entradasVendidas/aforo)*100).toFixed(1)}% (${entradasVendidas.toLocaleString()} ent.)`;
+                document.getElementById('valVentaPorcentaje').textContent = `${((entradasVendidas / aforo) * 100).toFixed(1)}% (${entradasVendidas.toLocaleString()} ent.)`;
                 document.getElementById('valPrecio').textContent = `$ ${Math.round(precioPromedioEfectivo).toLocaleString()} UYU (Ponderado)`;
             } else {
-                const ventaPct = parseInt(document.getElementById('inputVentaPorcentaje').value);
-                precioPromedioEfectivo = parseFloat(document.getElementById('inputPrecio').value);
+                document.getElementById('tandasAforoWarning').classList.add('hidden');
+                const ventaPct = parseInt(document.getElementById('inputVentaPorcentaje').value) || 0;
+                precioPromedioEfectivo = parseFloat(document.getElementById('inputPrecio').value) || 0;
                 entradasVendidas = Math.round(aforo * (ventaPct / 100));
                 recaudacionBruta = entradasVendidas * precioPromedioEfectivo;
 
@@ -893,40 +923,62 @@
 
             document.getElementById('valAforo').textContent = `${aforo.toLocaleString()} pers.`;
 
-            const numLogos = parseInt(document.getElementById('inputSponsorLogos').value);
+            // Sponsors & SCH Ticketera
+            const numLogos = parseInt(document.getElementById('inputSponsorLogos').value) || 0;
             let subsidioUnit = 0;
             if (numLogos === 1) subsidioUnit = 10;
             else if (numLogos === 2) subsidioUnit = 20;
             else if (numLogos === 3) subsidioUnit = 35;
 
-            document.getElementById('valSponsorSubsidioText').textContent = `-$${subsidioUnit} UYU / ent`;
+            const schBase = Math.max(0, parseFloat(document.getElementById('inputSCHBase').value) || 0);
+            const schNetoUnit = Math.max(0, schBase - subsidioUnit);
+            const montoSCHNeto = entradasVendidas * schNetoUnit;
 
-            const venue = parseFloat(document.getElementById('costoVenue').value) || 0;
-            const artista = parseFloat(document.getElementById('costoArtista').value) || 0;
-            const tecnica = parseFloat(document.getElementById('costoTecnica').value) || 0;
-            const mkt = parseFloat(document.getElementById('costoMarketing').value) || 0;
-            const logistica = parseFloat(document.getElementById('costoLogistica').value) || 0;
+            document.getElementById('valSponsorSubsidioText').textContent = `-$${subsidioUnit} UYU / ent`;
+            document.getElementById('valSCHNetoText').textContent = `$${schNetoUnit.toLocaleString()} UYU / ent ($ ${Math.round(montoSCHNeto).toLocaleString()} total)`;
+
+            // Costos fijos
+            const venue = Math.max(0, parseFloat(document.getElementById('costoVenue').value) || 0);
+            const artista = Math.max(0, parseFloat(document.getElementById('costoArtista').value) || 0);
+            const tecnica = Math.max(0, parseFloat(document.getElementById('costoTecnica').value) || 0);
+            const mkt = Math.max(0, parseFloat(document.getElementById('costoMarketing').value) || 0);
+            const logistica = Math.max(0, parseFloat(document.getElementById('costoLogistica').value) || 0);
             const costosFijosTotales = venue + artista + tecnica + mkt + logistica;
 
-            const feeTarjetaOpt = parseFloat(document.getElementById('inputFeeTarjetaOptimized').value) || 3.5;
+            // Arancel tarjetas
+            const feeTarjetaOpt = Math.max(0, parseFloat(document.getElementById('inputFeeTarjetaOptimized').value) || 0);
             const recTarjeta = recaudacionBruta * (mixTarjetaPct / 100);
             const montoTarjetaOpt = recTarjeta * (feeTarjetaOpt / 100);
 
-            const feeAGADUPct = parseFloat(document.getElementById('inputFeeAGADU').value) || 0;
-            const feeFONAMPct = parseFloat(document.getElementById('inputFeeFONAM').value) || 0;
-
+            // AGADU y FONAM
+            const feeAGADUPct = Math.max(0, parseFloat(document.getElementById('inputFeeAGADU').value) || 0);
+            const feeFONAMPct = Math.max(0, parseFloat(document.getElementById('inputFeeFONAM').value) || 0);
             const montoAGADU = recaudacionBruta * (feeAGADUPct / 100);
             const montoFONAM = recaudacionBruta * (feeFONAMPct / 100);
 
+            // IMM y Cortesías
             const aplicaIMM = document.getElementById('chkAplicaIMM').checked;
             const categoriaIMM = document.getElementById('inputCategoriaIMM').value;
-            const cortesias = parseInt(document.getElementById('inputCortesias').value);
+            const cortesias = parseInt(document.getElementById('inputCortesias').value) || 0;
             document.getElementById('valCortesias').textContent = `${cortesias} ent.`;
+
+            const dropdownIMM = document.getElementById('containerIMMDropdown');
+            const blockCortesias = document.getElementById('containerCortesias');
+            if (aplicaIMM) {
+                dropdownIMM.classList.remove('opacity-40', 'pointer-events-none');
+                blockCortesias.classList.remove('opacity-40', 'pointer-events-none');
+            } else {
+                dropdownIMM.classList.add('opacity-40', 'pointer-events-none');
+                blockCortesias.classList.add('opacity-40', 'pointer-events-none');
+            }
 
             const topeExoneradoCortesias = Math.min(Math.round(aforo * 0.10), 200);
             const lblStatus = document.getElementById('lblStatusCortesias');
 
-            if (cortesias > topeExoneradoCortesias) {
+            if (!aplicaIMM) {
+                lblStatus.textContent = "No aplica (Fuera de MVD)";
+                lblStatus.className = "font-bold text-slate-500 bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded";
+            } else if (cortesias > topeExoneradoCortesias) {
                 lblStatus.textContent = `Excedente (+${cortesias - topeExoneradoCortesias} ent.)`;
                 lblStatus.className = "font-bold text-rose-600 bg-rose-50 px-1.5 py-0.5 rounded";
             } else {
@@ -935,18 +987,23 @@
             }
 
             let montoIMMTotal = 0;
+            let montoExtraCortesias = 0;
             let tasaIMMEfectivaTexto = "Exonerado / Fuera de MVD";
+            let alicuotaIMM = 0;
 
             if (aplicaIMM) {
                 let montoIMM = 0;
                 if (categoriaIMM === 'general') {
-                    montoIMM = recaudacionBruta * 0.10;
+                    alicuotaIMM = 0.10;
+                    montoIMM = recaudacionBruta * alicuotaIMM;
                     tasaIMMEfectivaTexto = "10.0% (General / Varios)";
                 } else if (categoriaIMM === 'internacional') {
-                    montoIMM = recaudacionBruta * 0.08;
+                    alicuotaIMM = 0.08;
+                    montoIMM = recaudacionBruta * alicuotaIMM;
                     tasaIMMEfectivaTexto = "8.0% (Internacionales)";
                 } else if (categoriaIMM === 'mercosur') {
-                    montoIMM = recaudacionBruta * 0.06;
+                    alicuotaIMM = 0.06;
+                    montoIMM = recaudacionBruta * alicuotaIMM;
                     tasaIMMEfectivaTexto = "6.0% (Mercosur / Residente)";
                 } else if (categoriaIMM === 'nacional') {
                     const entElegibles = Math.max(0, entradasVendidas - 800);
@@ -954,41 +1011,52 @@
                     const recEnUI = recImponible / VALOR_UI;
 
                     if (recEnUI <= 89227) {
+                        alicuotaIMM = 0;
                         montoIMM = 0;
                         tasaIMMEfectivaTexto = "Exonerado (Bajo cota UI)";
                     } else if (recEnUI <= 446134) {
-                        montoIMM = recImponible * 0.02;
+                        alicuotaIMM = 0.02;
+                        montoIMM = recImponible * alicuotaIMM;
                         tasaIMMEfectivaTexto = "2.0% (Tramo 1 UI)";
                     } else if (recEnUI <= 1070721) {
-                        montoIMM = recImponible * 0.04;
+                        alicuotaIMM = 0.04;
+                        montoIMM = recImponible * alicuotaIMM;
                         tasaIMMEfectivaTexto = "4.0% (Tramo 2 UI)";
                     } else {
-                        montoIMM = recImponible * 0.06;
+                        alicuotaIMM = 0.06;
+                        montoIMM = recImponible * alicuotaIMM;
                         tasaIMMEfectivaTexto = "6.0% (Tramo Max UI)";
                     }
                 } else if (categoriaIMM === 'deporte') {
-                    montoIMM = recaudacionBruta * 0.05;
+                    alicuotaIMM = 0.05;
+                    montoIMM = recaudacionBruta * alicuotaIMM;
                     tasaIMMEfectivaTexto = "5.0% (Deporte No Prof.)";
                 } else if (categoriaIMM === 'mecanicas') {
-                    montoIMM = recaudacionBruta * 0.03;
+                    alicuotaIMM = 0.03;
+                    montoIMM = recaudacionBruta * alicuotaIMM;
                     tasaIMMEfectivaTexto = "3.0% (Atracciones Mec.)";
                 }
 
-                let montoExtraCortesias = 0;
                 if (cortesias > topeExoneradoCortesias) {
                     const excedente = cortesias - topeExoneradoCortesias;
-                    montoExtraCortesias = excedente * precioPromedioEfectivo * 0.08;
+                    const alicuotaCortesia = alicuotaIMM > 0 ? alicuotaIMM : 0.08;
+                    montoExtraCortesias = excedente * precioPromedioEfectivo * alicuotaCortesia;
                 }
                 montoIMMTotal = montoIMM + montoExtraCortesias;
             }
 
-            const deduccionesTotales = montoTarjetaOpt + montoAGADU + montoFONAM + montoIMMTotal;
+            const deduccionesTotales = montoTarjetaOpt + montoAGADU + montoFONAM + montoIMMTotal + montoSCHNeto;
             const resultadoNetoFinal = recaudacionBruta - deduccionesTotales - costosFijosTotales;
 
-            const deduccionVarPorEntrada = (precioPromedioEfectivo * ((mixTarjetaPct/100)*feeTarjetaOpt + feeAGADUPct + feeFONAMPct) / 100) + (montoIMMTotal / (entradasVendidas || 1));
-            const contribucionMarginalPorEntrada = precioPromedioEfectivo - deduccionVarPorEntrada;
-            
-            const breakevenEntradas = contribucionMarginalPorEntrada > 0 ? Math.ceil(costosFijosTotales / contribucionMarginalPorEntrada) : aforo;
+            // Contribución marginal y Punto de Equilibrio (independiente del % de venta estimado)
+            const tasaVariablePct = ((mixTarjetaPct / 100) * feeTarjetaOpt + feeAGADUPct + feeFONAMPct) / 100 + (aplicaIMM ? alicuotaIMM : 0);
+            const costoVarUnitario = (precioPromedioEfectivo * tasaVariablePct) + schNetoUnit;
+            const contribucionMarginalPorEntrada = precioPromedioEfectivo - costoVarUnitario;
+            const costosFijosConExcedente = costosFijosTotales + montoExtraCortesias;
+
+            const breakevenEntradas = contribucionMarginalPorEntrada > 0
+                ? Math.ceil(costosFijosConExcedente / contribucionMarginalPorEntrada)
+                : aforo;
             const breakevenPct = ((breakevenEntradas / aforo) * 100).toFixed(1);
 
             document.getElementById('kpiBruto').textContent = `$ ${Math.round(recaudacionBruta).toLocaleString()}`;
@@ -998,8 +1066,14 @@
             document.getElementById('lblBreakevenPercent').textContent = `(${breakevenPct}% del aforo total)`;
 
             updateTrafficLightAndCards(resultadoNetoFinal, breakevenEntradas, entradasVendidas);
-            renderFreeSummaryTable(montoTarjetaOpt, feeTarjetaOpt, mixTarjetaPct, montoAGADU, montoFONAM, montoIMMTotal, tasaIMMEfectivaTexto, aplicaIMM);
-            renderChart(recaudacionBruta, montoTarjetaOpt, montoAGADU, montoFONAM, montoIMMTotal, costosFijosTotales, resultadoNetoFinal);
+            renderFreeSummaryTable(
+                montoTarjetaOpt, feeTarjetaOpt, mixTarjetaPct,
+                montoAGADU, feeAGADUPct,
+                montoFONAM, feeFONAMPct,
+                montoIMMTotal, tasaIMMEfectivaTexto, aplicaIMM,
+                montoSCHNeto, schNetoUnit, subsidioUnit
+            );
+            renderChart(recaudacionBruta, montoTarjetaOpt, montoAGADU, montoFONAM, montoIMMTotal, montoSCHNeto, costosFijosTotales, resultadoNetoFinal);
             renderGanttList();
         }
 
@@ -1013,7 +1087,7 @@
 
             if (neto < 0) {
                 card.className = "p-6 rounded-2xl shadow-sm border transition-all duration-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800";
-                badge.className = "w-12 h-12 rounded-full flex items-center justify-center text-xl text-white font-bold bg-rose-600";
+                badge.className = "w-12 h-12 rounded-full flex items-center justify-center text-xl text-white font-bold bg-rose-600 shrink-0";
                 badge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
                 title.className = "text-xl font-extrabold text-rose-900 dark:text-rose-300";
                 title.textContent = "PROYECTO EN RIESGO DE PÉRDIDA";
@@ -1021,19 +1095,19 @@
 
                 kpiNetoCard.className = "p-4 rounded-xl shadow-sm space-y-1 col-span-2 sm:col-span-1 border transition-all duration-200 bg-rose-50 dark:bg-rose-950/40 border-rose-300 dark:border-rose-800";
                 kpiNetoTxt.className = "text-base sm:text-lg font-black text-rose-800 dark:text-rose-300";
-            } else if (breakeven > vendidas) {
+            } else if (breakeven > vendidas * 0.85) {
                 card.className = "p-6 rounded-2xl shadow-sm border transition-all duration-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800";
-                badge.className = "w-12 h-12 rounded-full flex items-center justify-center text-xl text-white font-bold bg-amber-500";
+                badge.className = "w-12 h-12 rounded-full flex items-center justify-center text-xl text-white font-bold bg-amber-500 shrink-0";
                 badge.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
                 title.className = "text-xl font-extrabold text-amber-900 dark:text-amber-300";
                 title.textContent = "MARGEN AJUSTADO (ZONA NEUTRA)";
-                desc.textContent = "El evento cubre sus costos pero requiere un porcentaje de ocupación elevado.";
+                desc.textContent = "El evento cubre sus costos pero requiere alcanzar más del 85% de la venta proyectada.";
 
                 kpiNetoCard.className = "p-4 rounded-xl shadow-sm space-y-1 col-span-2 sm:col-span-1 border transition-all duration-200 bg-amber-50 dark:bg-amber-950/40 border-amber-300 dark:border-amber-800";
                 kpiNetoTxt.className = "text-base sm:text-lg font-black text-amber-800 dark:text-amber-300";
             } else {
                 card.className = "p-6 rounded-2xl shadow-sm border transition-all duration-300 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-emerald-50 dark:bg-emerald-950/40 border-emerald-300 dark:border-emerald-800";
-                badge.className = "w-12 h-12 rounded-full flex items-center justify-center text-xl text-white font-bold bg-emerald-600";
+                badge.className = "w-12 h-12 rounded-full flex items-center justify-center text-xl text-white font-bold bg-emerald-600 shrink-0";
                 badge.innerHTML = '<i class="fa-solid fa-check"></i>';
                 title.className = "text-xl font-extrabold text-emerald-900 dark:text-emerald-300";
                 title.textContent = "PROYECTO VIABLE Y SALUDABLE";
@@ -1044,7 +1118,7 @@
             }
         }
 
-        function renderFreeSummaryTable(tarjetaOpt, feeOpt, mixTarjetaPct, agadu, fonam, imm, immTasaTexto, aplicaIMM) {
+        function renderFreeSummaryTable(tarjetaOpt, feeOpt, mixTarjetaPct, agadu, feeAGADUPct, fonam, feeFONAMPct, imm, immTasaTexto, aplicaIMM, schNeto, schNetoUnit, subsidioUnit) {
             const tbody = document.getElementById('summaryTableBody');
             tbody.innerHTML = `
                 <tr>
@@ -1053,13 +1127,18 @@
                     <td class="py-2 font-bold text-right text-rose-600">$ ${Math.round(tarjetaOpt).toLocaleString()}</td>
                 </tr>
                 <tr>
+                    <td class="py-2 font-medium">SCH Ticketera Neto <span class="text-[10px] text-emerald-600 font-normal">(-$${subsidioUnit} subsidio)</span></td>
+                    <td class="py-2 text-slate-500">$${schNetoUnit} / ent.</td>
+                    <td class="py-2 font-bold text-right text-rose-600">$ ${Math.round(schNeto).toLocaleString()}</td>
+                </tr>
+                <tr>
                     <td class="py-2 font-medium">Derechos AGADU <span class="text-[10px] text-slate-400 font-normal">(Si aplica)</span></td>
-                    <td class="py-2 text-slate-500">10.0%</td>
+                    <td class="py-2 text-slate-500">${feeAGADUPct.toFixed(1)}%</td>
                     <td class="py-2 font-bold text-right text-rose-600">$ ${Math.round(agadu).toLocaleString()}</td>
                 </tr>
                 <tr>
                     <td class="py-2 font-medium">Fondo FONAM / COFONTE <span class="text-[10px] text-slate-400 font-normal">(Si aplica)</span></td>
-                    <td class="py-2 text-slate-500">3.0%</td>
+                    <td class="py-2 text-slate-500">${feeFONAMPct.toFixed(1)}%</td>
                     <td class="py-2 font-bold text-right text-rose-600">$ ${Math.round(fonam).toLocaleString()}</td>
                 </tr>
                 <tr class="bg-brand-50/50 dark:bg-brand-950/30 font-semibold">
@@ -1070,17 +1149,17 @@
             `;
         }
 
-        function renderChart(bruto, tarjeta, agadu, fonam, imm, costos, neto) {
+        function renderChart(bruto, tarjeta, agadu, fonam, imm, schNeto, costos, neto) {
             const ctx = document.getElementById('cascadeChart').getContext('2d');
             if (chartInstance) chartInstance.destroy();
 
             chartInstance = new Chart(ctx, {
                 type: 'bar',
                 data: {
-                    labels: ['Bruto', 'Tarjetas', 'AGADU', 'FONAM', 'IMM', 'Costos Fijos', 'Neto'],
+                    labels: ['Bruto', 'Tarjetas', 'SCH Neto', 'AGADU', 'FONAM', 'IMM', 'Costos Fijos', 'Neto'],
                     datasets: [{
-                        data: [bruto, -tarjeta, -agadu, -fonam, -imm, -costos, neto],
-                        backgroundColor: ['#2563eb', '#f43f5e', '#f43f5e', '#f43f5e', '#f59e0b', '#64748b', neto >= 0 ? '#10b981' : '#e11d48'],
+                        data: [bruto, -tarjeta, -schNeto, -agadu, -fonam, -imm, -costos, neto],
+                        backgroundColor: ['#2563eb', '#f43f5e', '#fb7185', '#f43f5e', '#f43f5e', '#f59e0b', '#64748b', neto >= 0 ? '#10b981' : '#e11d48'],
                         borderRadius: 6
                     }]
                 },
@@ -1103,14 +1182,14 @@
             let html = "";
             hitosGantt.forEach((item, index) => {
                 html += `
-                    <div class="p-2.5 bg-slate-100 dark:bg-slate-800/80 rounded-xl flex justify-between items-center">
+                    <div class="p-2.5 bg-slate-100 dark:bg-slate-800/80 rounded-xl flex justify-between items-center gap-2">
                         <div class="flex items-center gap-2">
                             <span class="font-bold text-brand-600 min-w-[60px]">Día -${item.dias}:</span>
-                            <span class="text-slate-700 dark:text-slate-300">${item.desc}</span>
+                            <span class="text-slate-700 dark:text-slate-300">${escapeHtml(item.desc)}</span>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <span class="px-2 py-0.5 ${item.color || 'bg-slate-200 text-slate-800'} text-[10px] font-bold rounded">${item.tag || 'Personalizado'}</span>
-                            <button onclick="removeHito(${index})" class="text-slate-400 hover:text-rose-500 text-xs no-print ml-1"><i class="fa-solid fa-trash"></i></button>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="px-2 py-0.5 ${item.color || 'bg-slate-200 text-slate-800'} text-[10px] font-bold rounded">${escapeHtml(item.tag || 'Personalizado')}</span>
+                            <button type="button" onclick="removeHito(${index})" aria-label="Eliminar hito" class="text-slate-400 hover:text-rose-500 text-xs no-print ml-1"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>
                 `;
@@ -1118,15 +1197,29 @@
             container.innerHTML = html;
         }
 
-        function addNewHito() {
-            const desc = document.getElementById('newHitoDesc').value.trim();
-            const dias = parseInt(document.getElementById('newHitoDias').value);
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
-            if (!desc || isNaN(dias)) {
-                alert('Ingrese una descripción y un número válido de días.');
+        function addNewHito() {
+            const descInput = document.getElementById('newHitoDesc');
+            const diasInput = document.getElementById('newHitoDias');
+            const errEl = document.getElementById('ganttErrorMsg');
+            const desc = descInput.value.trim();
+            const dias = parseInt(diasInput.value);
+
+            if (!desc || isNaN(dias) || dias < 0) {
+                errEl.textContent = 'Ingrese una descripción y una cantidad de días válida (0 o mayor).';
+                errEl.classList.remove('hidden');
                 return;
             }
 
+            errEl.classList.add('hidden');
             hitosGantt.push({
                 desc: desc,
                 dias: dias,
@@ -1134,7 +1227,7 @@
                 color: "bg-brand-100 text-brand-800"
             });
 
-            document.getElementById('newHitoDesc').value = "";
+            descInput.value = "";
             renderGanttList();
         }
 
@@ -1143,8 +1236,23 @@
             renderGanttList();
         }
 
-        function openTokenModal() { document.getElementById('tokenModal').classList.remove('hidden'); }
-        function closeTokenModal() { document.getElementById('tokenModal').classList.add('hidden'); }
+        function openModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function openTokenModal() {
+            document.getElementById('tokenErrorMsg').classList.add('hidden');
+            openModal('tokenModal');
+        }
+        function closeTokenModal() { closeModal('tokenModal'); }
 
         function verifyToken() {
             const tokenInput = document.getElementById('inputVIPToken').value.trim().toUpperCase();
@@ -1152,10 +1260,10 @@
             const now = new Date();
             const mm = String(now.getMonth() + 1).padStart(2, '0');
             const aa = String(now.getFullYear()).slice(-2);
-            
             const validDynamicAVZ = `AVZ-${mm}${aa}`;
             
             if (tokenInput === validDynamicAVZ || tokenInput === 'VIP-2026') {
+                document.getElementById('tokenErrorMsg').classList.add('hidden');
                 unlockVIPAccess(tokenInput);
                 closeTokenModal();
             } else {
@@ -1165,7 +1273,7 @@
 
         function unlockVIPAccess(token) {
             isVIPUnlocked = true;
-            document.getElementById('tokenBadgeText').textContent = `VIP Desbloqueado`;
+            document.getElementById('tokenBadgeText').textContent = `VIP Activo (${token})`;
             document.getElementById('tokenBadgeBtn').className = "flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200";
             document.getElementById('tokenBadgeIcon').className = "fa-solid fa-unlock text-emerald-500";
             document.getElementById('gatedOverlay').classList.add('hidden');
@@ -1176,26 +1284,33 @@
         function openLeadModal(rubro) {
             currentSelectedRubro = rubro;
             document.getElementById('leadModalTitle').textContent = `Consulta: ${rubro}`;
-            document.getElementById('leadModal').classList.remove('hidden');
+            document.getElementById('leadErrorMsg').classList.add('hidden');
+            openModal('leadModal');
         }
 
         function closeLeadModal() {
-            document.getElementById('leadModal').classList.add('hidden');
+            closeModal('leadModal');
         }
 
         function submitLeadToWhatsApp() {
             const nombre = document.getElementById('modal_nombre').value.trim();
             const email = document.getElementById('modal_email').value.trim();
             const evento = document.getElementById('modal_evento').value.trim();
+            const errEl = document.getElementById('leadErrorMsg');
 
             if (!nombre) {
-                alert('Por favor ingrese su Nombre o Empresa para continuar.');
+                errEl.classList.remove('hidden');
                 return;
             }
 
-            const text = `Hola equipo de Avanzar! Quisiera realizar una consulta sobre: *${currentSelectedRubro}*\n\n` +
-                         `📌 *Nombre / Empresa:* ${nombre}\n` +
-                         `✉ *Email:* ${email || 'No especificado'}\n` +
+            errEl.classList.add('hidden');
+            const text = `Hola equipo de Avanzar! Quisiera realizar una consulta sobre: *${currentSelectedRubro}*
+
+` +
+                         `📌 *Nombre / Empresa:* ${nombre}
+` +
+                         `✉ *Email:* ${email || 'No especificado'}
+` +
                          `🎟 *Evento & Fecha:* ${evento || 'No especificado'}`;
 
             window.open(`https://wa.me/59899343810?text=${encodeURIComponent(text)}`, '_blank');
@@ -1204,24 +1319,30 @@
 
         // LÓGICA DE MODAL POPUP PARA ALIANZAS DEL CARRUSEL
         function openAllianceModal() {
-            document.getElementById('allianceModal').classList.remove('hidden');
+            document.getElementById('allianceErrorMsg').classList.add('hidden');
+            openModal('allianceModal');
         }
 
         function closeAllianceModal() {
-            document.getElementById('allianceModal').classList.add('hidden');
+            closeModal('allianceModal');
         }
 
         function submitAllianceToWhatsApp() {
             const nombre = document.getElementById('alliance_nombre').value.trim();
             const rubro = document.getElementById('alliance_rubro').value.trim();
+            const errEl = document.getElementById('allianceErrorMsg');
 
             if (!nombre) {
-                alert('Por favor ingrese el Nombre de su Empresa o Marca.');
+                errEl.classList.remove('hidden');
                 return;
             }
 
-            const text = `Hola equipo de Avanzar! Nos gustaría consultar sobre oportunidades de alianza e integración al ecosistema de eventos.\n\n` +
-                         `🏢 *Marca / Empresa:* ${nombre}\n` +
+            errEl.classList.add('hidden');
+            const text = `Hola equipo de Avanzar! Nos gustaría consultar sobre oportunidades de alianza e integración al ecosistema de eventos.
+
+` +
+                         `🏢 *Marca / Empresa:* ${nombre}
+` +
                          `💼 *Rubro / Servicio:* ${rubro || 'No especificado'}`;
 
             window.open(`https://wa.me/59899343810?text=${encodeURIComponent(text)}`, '_blank');
@@ -1229,10 +1350,23 @@
         }
 
         function exportToPDF() {
+            if (!isVIPUnlocked) {
+                openTokenModal();
+                return;
+            }
             window.print();
         }
 
-        // RENDERIZAR RECORRIDO CORPORATIVO (SOLO AVANZAR DIRECTO Y RESTO CON MODAL ALIANZA)
+        // Cerrar modales con tecla Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeLeadModal();
+                closeAllianceModal();
+                closeTokenModal();
+            }
+        });
+
+        // RENDERIZAR RECORRIDO CORPORATIVO
         function renderSponsorsTrack() {
             const container = document.getElementById('logoTrackContainer');
             let html = "";
@@ -1241,13 +1375,13 @@
                 LISTA_SPONSORS.forEach(sp => {
                     if (sp.esAvanzar) {
                         html += `
-                            <a href="${sp.url}" target="_blank" class="px-4 py-2 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-xs font-extrabold rounded-xl text-emerald-800 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white transition flex items-center gap-1.5 shadow-sm">
+                            <a href="${sp.url}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-xs font-extrabold rounded-xl text-emerald-800 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white transition flex items-center gap-1.5 shadow-sm">
                                 <i class="fa-solid fa-star text-[10px] text-amber-500"></i> ${sp.nombre}
                             </a>
                         `;
                     } else {
                         html += `
-                            <button onclick="openAllianceModal()" class="px-4 py-2 bg-slate-200/70 dark:bg-slate-800 text-xs font-bold rounded-xl text-slate-700 dark:text-slate-300 hover:bg-amber-500 hover:text-slate-950 transition flex items-center gap-1.5 shadow-sm">
+                            <button type="button" onclick="openAllianceModal()" class="px-4 py-2 bg-slate-200/70 dark:bg-slate-800 text-xs font-bold rounded-xl text-slate-700 dark:text-slate-300 hover:bg-amber-500 hover:text-slate-950 transition flex items-center gap-1.5 shadow-sm">
                                 <i class="fa-solid fa-handshake text-[10px] opacity-60"></i> ${sp.nombre}
                             </button>
                         `;
